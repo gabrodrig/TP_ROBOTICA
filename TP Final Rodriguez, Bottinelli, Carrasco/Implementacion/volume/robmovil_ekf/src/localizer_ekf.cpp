@@ -117,8 +117,6 @@ void robmovil_ekf::LocalizerEKF::makeA(void)
 /** Jacobiano de W respecto de f */
 void robmovil_ekf::LocalizerEKF::makeBaseW(void)
 {
-  /* COMPLETAR: Con las derivadas del modelo de movimiento (o proceso) con respecto al ruido ADITIVO w */
-  
   W(1,1) = 1;
   W(1,2) = 0;
   W(1,3) = 0;
@@ -128,8 +126,6 @@ void robmovil_ekf::LocalizerEKF::makeBaseW(void)
   W(3,1) = 0;
   W(3,2) = 0;
   W(3,3) = 1;
-
-
 }
 
 /** covarianza de W (ruido en f) */
@@ -179,14 +175,10 @@ void robmovil_ekf::LocalizerEKF::makeH(void)
 
     RCLCPP_INFO(rclcpp::get_logger("robmovil_ekf"), "Landmark too close to robot! Fake H used");
   } else {
-    
-    /* COMPLETAR: Calcular H en base al landmark del mapa relativo al robot */
-    
     H(1,1) = -diff_robot_landmark.getX()/sqrt(pow(diff_robot_landmark.getX(), 2) + pow(diff_robot_landmark.getY(), 2));
     H(1,2) = -diff_robot_landmark.getY()/sqrt(pow(diff_robot_landmark.getX(), 2) + pow(diff_robot_landmark.getY(), 2));
     H(2,1) = diff_robot_landmark.getY()/(pow(diff_robot_landmark.getX(), 2) + pow(diff_robot_landmark.getY(), 2));
     H(2,2) = -diff_robot_landmark.getX()/(pow(diff_robot_landmark.getX(), 2) + pow(diff_robot_landmark.getY(), 2));
-
   }
 
   RCLCPP_INFO(rclcpp::get_logger("robmovil_ekf"), "H: %d", H);
@@ -195,13 +187,10 @@ void robmovil_ekf::LocalizerEKF::makeH(void)
 /** Jacobiano de H respecto de v **/
 void robmovil_ekf::LocalizerEKF::makeBaseV(void)
 {
-  /* COMPLETAR: Con las derivadas del modelo de sensado con respecto al ruido ADITIVO v */
-  
   V(1,1) = 1;
   V(1,2) = 0;
   V(2,1) = 0;
   V(2,2) = 1;
-  
   RCLCPP_INFO(rclcpp::get_logger("robmovil_ekf"), "V: %d", V);
 }
 
@@ -253,11 +242,6 @@ double dist2(double x0, double y0, double x1, double y1)
  *        por la referencia corresponding_landmark */
 bool robmovil_ekf::LocalizerEKF::find_corresponding_landmark(const tf2::Vector3& measured_landmark, tf2::Vector3& corresponding_landmark, float delta_radio)
 {
-  /* COMPLETAR: Encontrar el landmark del mapa dentro del radio (delta_radio), mas cercano
-   * a measured_landmark.
-   * 
-   * El resultado debe devolverse por la referencia corresponding_landmark */
-  
   bool found = false;
 
   float min_distance = std::numeric_limits<float>::max(); 
@@ -265,7 +249,6 @@ bool robmovil_ekf::LocalizerEKF::find_corresponding_landmark(const tf2::Vector3&
 
   for (int i = 0; i < map_landmarks.size(); i++)
   {
-    /* COMPLETAR */
     distancia = dist2(map_landmarks[i].getX(), map_landmarks[i].getY(), measured_landmark.getX(), measured_landmark.getY());
     if(distancia < delta_radio && distancia < min_distance){
       min_distance = distancia;

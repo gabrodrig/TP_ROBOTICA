@@ -317,7 +317,6 @@ void build_spline_trajectory(double stepping, std::vector<std::vector<double>>& 
     
     // polynomial parameters
 
-    /* COMPLETAR LOS PARÁMETROS DE LOS POLINOMIOS */
     double a0 = xa;
     double a1 = n1*cos(thetaa);
     double a2 = 3*(xb-xa)-2*n1*cos(thetaa)-n2*cos(thetab);

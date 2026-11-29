@@ -16,7 +16,6 @@ RUN apt-get update && apt-get install -y \
 # --------------------
 # Instalar CoppeliaSim
 # --------------------
-# Cambia la URL si quieres otra versión (aquí ejemplo con 4.7.0)
 #ENV COPPELIASIM_VERSION=4.7.0
 
 RUN wget -q https://downloads.coppeliarobotics.com/V4_7_0_rev2/CoppeliaSim_Edu_V4_7_0_rev2_Ubuntu20_04.tar.xz \
